@@ -1,0 +1,1 @@
+The Meta-Generator language is a user friendly template language for generating program code. The MetaDslx framework generates a C# class from this Meta-Generator description. This C# class can perform all the operations defined in the generator. A generator can traverse any C# object graph passed to it, including an instance of a meta-model. 
