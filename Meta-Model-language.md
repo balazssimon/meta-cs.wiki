@@ -1,0 +1,1 @@
+The Meta-Model language provides a compact and human readable way of describing meta-models. The MetaDslx framework generates C# classes from this Meta-Model description. These C# classes form the basis of the implementation of the meta-model. The implementation consists of thread-safe immutable classes and also thread-safe builder classes.
