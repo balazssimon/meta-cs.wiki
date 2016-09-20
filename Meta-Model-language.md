@@ -5,9 +5,9 @@ A meta-model consists of namespaces, classes and associations:
 ```csharp
 namespace Sample.Namespace
 {
-    metamodel MyLanguage;
+    metamodel MyLanguage(Uri="http://example.org/mylang/1.0"); 
 
-    class Person
+    abstract class Person
     {
         string Name;
     }
@@ -23,5 +23,85 @@ namespace Sample.Namespace
     }
 
     association Husband.Wife with Wife.Husband;
+}
+```
+
+Namespaces have the same syntax and meaning as in C#.
+
+Classes can have properties and operations. They support inheritance, even multiple inheritance.
+
+Associations bind two properties together such that if one end of the association is set, the other end is automatically set by the MetaDslx framework.
+
+From the Meta-Model code above the following C# public API is generated for the meta-model:
+
+```csharp
+namespace Sample.Namespace
+{
+    public interface Person
+    {
+        string Name { get; }
+    }
+
+    public interface Husband : Person
+    {
+        Wife Wife { get; }
+    }
+
+    public interface Wife : Person
+    {
+        Husband Husband { get; }
+    }
+
+
+    public interface PersonBuilder
+    {
+        string Name { get; set; }
+    }
+
+    public interface HusbandBuilder : PersonBuilder
+    {
+        WifeBuilder Wife { get; set; }
+    }
+
+    public interface WifeBuilder : PersonBuilder
+    {
+        HusbandBuilder Husband { get; set; }
+    }
+
+
+    public class MyLanguageFactory
+    {
+        public HusbandBuilder Husband() { /* ... */ }
+        public WifeBuilder Wife() { /* ... */ }
+    }
+
+    public class MyLanguageInstance
+    {
+        public static readonly MetaDslx.Core.MetaModel MetaModel;
+        public static readonly MetaDslx.Core.ImmutableModel Model;
+
+        public static readonly MetaDslx.Core.MetaClass Husband;
+        public static readonly MetaDslx.Core.MetaClass Wife;
+        public static readonly MetaDslx.Core.MetaProperty Person_Name;
+        public static readonly MetaDslx.Core.MetaProperty Husband_Wife;
+        public static readonly MetaDslx.Core.MetaProperty Wife_Husband;
+    }
+
+    public static class MyLanguageDescriptor
+    {
+        public const string Uri = "http://example.org/mylang/1.0";
+        public static class Person
+        {
+            public static readonly MetaDslx.Core.ModelProperty NameProperty;
+        }
+        public static class Husband
+        {
+            public static readonly MetaDslx.Core.ModelProperty WifeProperty;
+        }
+        public static class Wife
+        {
+            public static readonly MetaDslx.Core.ModelProperty HusbandProperty;
+        }
+    }
 }
 ```
