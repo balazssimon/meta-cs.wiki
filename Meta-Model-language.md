@@ -42,27 +42,19 @@ namespace Sample.Namespace
         string Name { get; }
     }
 
+    public interface PersonBuilder
+    {
+        string Name { get; set; }
+        Func<string> NameLazy { get; set; }
+    }
+
+
     public interface Husband : Person
     {
         Wife Wife { get; }
 
         HusbandBuilder ToMutable();
         HusbandBuilder ToMutable(MetaDslx.Core.MutableModel model);
-    }
-
-    public interface Wife : Person
-    {
-        Husband Husband { get; }
-
-        WifeBuilder ToMutable();
-        WifeBuilder ToMutable(MetaDslx.Core.MutableModel model);
-    }
-
-
-    public interface PersonBuilder
-    {
-        string Name { get; set; }
-        Func<string> NameLazy { get; set; }
     }
 
     public interface HusbandBuilder : PersonBuilder
@@ -72,6 +64,15 @@ namespace Sample.Namespace
 
         Husband ToImmutable();
         Husband ToImmutable(MetaDslx.Core.ImmutableModel model);
+    }
+
+
+    public interface Wife : Person
+    {
+        Husband Husband { get; }
+
+        WifeBuilder ToMutable();
+        WifeBuilder ToMutable(MetaDslx.Core.MutableModel model);
     }
 
     public interface WifeBuilder : PersonBuilder
