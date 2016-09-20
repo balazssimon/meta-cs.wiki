@@ -71,7 +71,7 @@ namespace Sample.Namespace
 
     public class MyLanguageFactory
     {
-        public MetaFactory(MetaDslx.Core.MutableModel model) { /* ... */ }
+        public MyLanguageFactory(MetaDslx.Core.MutableModel model) { /* ... */ }
         public HusbandBuilder Husband() { /* ... */ }
         public WifeBuilder Wife() { /* ... */ }
     }
