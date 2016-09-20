@@ -1,7 +1,7 @@
 The MetaDslx framework provides three custom languages for creating your own Domain Specific Languages (DSLs):
-* Meta-Model language (*.mm)
-* Meta-Generator language (*.mgen)
-* Meta-Compiler language (*.ag4)
+* [[Meta-Model language|Meta-Model-language]] (*.mm)
+* [[Meta-Generator language|Meta-Generator-language]] (*.mgen)
+* [[Meta-Compiler language|Meta-Compiler-language]] (*.ag4)
 
 The Meta-Model language provides a compact and human readable way of describing meta-models. The MetaDslx framework generates C# classes from this Meta-Model description. These C# classes form the basis of the implementation of the meta-model. The implementation consists of thread-safe immutable classes and also thread-safe builder classes.
 
