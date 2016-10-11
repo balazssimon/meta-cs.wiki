@@ -2,7 +2,7 @@ This part describes how you can define properties in the Meta-Model language. Tw
 
 #Single valued properties
 
-The meta-model example from the [[overview|Overview]] was the following:
+The meta-model example from the [[overview|Meta-Model-Overview]] was the following:
 
 ```csharp
 namespace Sample.Namespace
