@@ -30,7 +30,7 @@ namespace Sample.Namespace
 
 #The generated C# untyped implementation
 
-In addition to the C# typed API described in the [[[overview|Meta-Model-Overview]], the following untyped API is also generated from the Meta-Model code:
+In addition to the C# typed API described in the [[overview|Meta-Model-Overview]], the following untyped API is also generated from the Meta-Model code:
 
 ```csharp
 namespace Sample.Namespace
