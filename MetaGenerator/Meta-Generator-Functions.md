@@ -25,7 +25,7 @@ end template
 ```
 
 We can call the Main() function of the generator from C# like this:
-```
+```csharp
 namespace MGenTutorial
 {
     class Program

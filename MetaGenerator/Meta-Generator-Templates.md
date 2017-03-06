@@ -17,7 +17,7 @@ A template can have parameters, like any function in C#. The syntax of the param
 The contents of a template goes to the output of the template. The code between square brackets is used for controlling the output. Everything outside of square brackets is printed directly to the output.
 
 This is how the generator can be called from C#:
-```
+```csharp
 namespace MGenTutorial
 {
     class Program
@@ -38,7 +38,7 @@ Hello, World!
 ```
 
 The code above works, because the *HelloGenerator.mgen* generator file above is translated to a C# code called *HelloGenerator.cs* with the following content:
-```
+```csharp
 namespace MGenTutorial
 {
 	public class HelloGenerator
