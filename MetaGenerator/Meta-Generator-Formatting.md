@@ -3,7 +3,7 @@ The Meta-Generator language is more powerful than other template languages, sinc
 The following formatting rules apply to templates:
 * Empty lines are automatically deleted.
 * An empty line appears in the output only if it is explicitly marked using the hat (^) sign.
-* If a new line should not be added to the end of a line it can be marked using the backslash (\) sign.
+* If a new line should not be added to the end of a line it can be marked using the backslash (\\) sign.
 
 The following template demonstrates these rules:
 ```
