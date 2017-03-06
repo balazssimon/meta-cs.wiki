@@ -37,7 +37,7 @@ This program will output:
 Hello, World!
 ```
 
-The code above works, because the *HelloGenerator.mgen* generator file above is translated to a C# code called *HelloGenerator.cs* with the following content:
+The code above works, because the *HelloGenerator.mgen* generator file above is translated to a C# code called *HelloGenerator.cs* similar to the following:
 ```csharp
 namespace MGenTutorial
 {
@@ -45,11 +45,6 @@ namespace MGenTutorial
 	{
 		public HelloGenerator()
         {
-        }
-
-        public HelloGenerator(object instances) : this()
-        {
-            this.Instances = instances;
         }
 		
 		public string SayHello(string name)
