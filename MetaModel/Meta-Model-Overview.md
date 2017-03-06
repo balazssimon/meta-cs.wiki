@@ -137,14 +137,11 @@ By default, for performance reasons, this returns the original mutable model fro
 
 You can override this behavior by supplying a parameter to the ToMutable() method:
 ```csharp
-// This is the default behavior: returns the original mutable model even if it has changed
-MetaDslx.Core.MutableModel model3 = imodel.ToMutable(MutableCreationMode.ReturnOriginal); 
+// This is the default behavior: returns the original mutable model even if it has changed since the immutable model was created
+MetaDslx.Core.MutableModel model3 = imodel.ToMutable(false); 
 
-// This creates a new mutable model only if the original has changed:    
-MetaDslx.Core.MutableModel model4 = imodel.ToMutable(MutableCreationMode.CreateNewIfChanged);
-
-// This always creates a new mutable model:
-MetaDslx.Core.MutableModel model5 = imodel.ToMutable(MutableCreationMode.ForceCreateNew);
+// This creates a new mutable model from the current immutable model:
+MetaDslx.Core.MutableModel model4 = imodel.ToMutable(true);
 ```
 
 #Conversion from mutable to immutable objects
@@ -187,8 +184,8 @@ This is why the ToMutable() function of the immutable model returns the original
 
 This behavior can be overriden by specifying a mutable model as a parameter to the ToMutable() functions of the objects:
 ```csharp
-HusbandBuilder husband3 = ihusband.ToMutable(model5);
-WifeBuilder wife3 = iwife.ToMutable(model5);
+HusbandBuilder husband3 = ihusband.ToMutable(model4);
+WifeBuilder wife3 = iwife.ToMutable(model4);
 // *** The following expressions are true:
 // husband3.Wife == wife3
 // wife3.Husband == husband3
