@@ -77,7 +77,7 @@ This will print the following to the standard output:
 Alice, Bob
 ```
 
-Note that the C# code translated from the Meta Generator description contains comments with numbers. These numbers indicate the line and column number of the Meta Generator description from which the C# code was translated. This is necessary because the Meta Generator description is not compiled, but only transscribed to C#, and hence, compilation errors will appear in the C# code not in the generator code. These comments allows you to find the location of the original code in the Meta Generator description easier so that it can be corrected.
+Note that the C# code translated from the Meta Generator description contains comments with numbers. These numbers indicate the line and column number of the Meta Generator description from which the C# code was translated. This is necessary because the Meta Generator description is not compiled, but only transscribed to C#, and hence, compilation errors will appear in the C# code not in the generator code. These comments allow you to find the location of the original code in the Meta Generator description easier, so that it can be corrected if necessary.
 
 When a generator is written for a DSL defined by the Meta-Model language, the root object type is usually *IEnumerable\<ISymbol\>*, i.e. the list of all the symbols in a model.
 
