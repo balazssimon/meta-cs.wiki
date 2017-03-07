@@ -1,6 +1,6 @@
-Expessions and variable declarations in the Meta Generator language have the same syntax as in C#. However, for readability reasons, control statements are different.
+Expessions and variable declarations in the Meta-Generator language have the same syntax as in C#. However, for readability reasons, control statements are different.
 
-The Meta Generator language supports the following control statements:
+The Meta-Generator language supports the following control statements:
 * return
 * if
 * switch

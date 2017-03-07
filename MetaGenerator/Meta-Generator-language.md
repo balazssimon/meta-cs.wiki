@@ -4,9 +4,9 @@ The main advantage of the Meta-Generator language is that it is much more readab
 
 ## Adding a new generator to a C# project
 
-A new generator can be added to any C# project by right clicking the project and selecting **Add > New Item...** and choosing the "Meta Generator" project item in the **Visual C# Items** collection. A generator has no dependencies, it will be transcribed to a standalone C# class.
+A new generator can be added to any C# project by right clicking the project and selecting **Add > New Item...** and choosing the "Meta-Generator" project item in the **Visual C# Items** collection. A generator has no dependencies, it will be transcribed to a standalone C# class.
 
-Note that the C# code translated from the Meta Generator description contains comments with numbers. These numbers indicate the line and column number of the Meta Generator description from which the C# code was translated. This is necessary because the Meta Generator description is not compiled, but only transscribed to C#, and hence, compilation errors will appear in the C# code not in the generator code. These comments allow you to find the location of the original code in the Meta Generator description easier, so that it can be corrected if necessary.
+Note that the C# code translated from the Meta-Generator description contains comments with numbers. These numbers indicate the line and column number of the Meta-Generator description from which the C# code was translated. This is necessary because the Meta-Generator description is not compiled, but only transscribed to C#, and hence, compilation errors will appear in the C# code not in the generator code. These comments allow you to find the location of the original code in the Meta-Generator description easier, so that it can be corrected if necessary.
 
 ## Overview of the features of the Meta-Generator language
 

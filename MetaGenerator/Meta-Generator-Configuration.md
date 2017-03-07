@@ -1,4 +1,4 @@
-A Meta Generator file consists of the following sections in the following order:
+A Meta-Generator file consists of the following sections in the following order:
 * namespace declaration
 * generator declaration
 * using declarations
@@ -8,7 +8,7 @@ A Meta Generator file consists of the following sections in the following order:
 
 ## namespace and generator declaration
 
-The namespace declaration defines the C# namespace, the generator declaration defines the C# name of the class translated from the Meta Generator code. The generator declaration also defines the root of the object graph which can be traversed by the generator to produce output.
+The namespace declaration defines the C# namespace, the generator declaration defines the C# name of the class translated from the Meta-Generator code. The generator declaration also defines the root of the object graph which can be traversed by the generator to produce output.
 
 For example:
 ```
@@ -77,7 +77,7 @@ This will print the following to the standard output:
 Alice, Bob
 ```
 
-Note that the C# code translated from the Meta Generator description contains comments with numbers. These numbers indicate the line and column number of the Meta Generator description from which the C# code was translated. This is necessary because the Meta Generator description is not compiled, but only transscribed to C#, and hence, compilation errors will appear in the C# code not in the generator code. These comments allow you to find the location of the original code in the Meta Generator description easier, so that it can be corrected if necessary.
+Note that the C# code translated from the Meta-Generator description contains comments with numbers. These numbers indicate the line and column number of the Meta-Generator description from which the C# code was translated. This is necessary because the Meta-Generator description is not compiled, but only transscribed to C#, and hence, compilation errors will appear in the C# code not in the generator code. These comments allow you to find the location of the original code in the Meta-Generator description easier, so that it can be corrected if necessary.
 
 When a generator is written for a DSL defined by the Meta-Model language, the root object type is usually *IEnumerable\<ISymbol\>*, i.e. the list of all the symbols in a model.
 
@@ -143,7 +143,7 @@ class Program
 
 ## external functions
 
-A generator can define external functions. These functions are implemented in C#, which is a bit more convenient than the generator's function syntax, however, the generator can still call them. In addition, these external functions can be used as extension methods inside the generator code, so they make the use of these functions nicer. Of course, extension methods can be defined in normal C# code as well, and they can be used inside the generator like any other .NET function, but external functions defined in the generator makes it possible to port the Meta Generator language to Java or other programming languages which have no extension method support at all.
+A generator can define external functions. These functions are implemented in C#, which is a bit more convenient than the generator's function syntax, however, the generator can still call them. In addition, these external functions can be used as extension methods inside the generator code, so they make the use of these functions nicer. Of course, extension methods can be defined in normal C# code as well, and they can be used inside the generator like any other .NET function, but external functions defined in the generator makes it possible to port the Meta-Generator language to Java or other programming languages which have no extension method support at all.
 
 An external function has no body, only a header:
 ```
