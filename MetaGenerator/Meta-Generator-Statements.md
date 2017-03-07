@@ -279,7 +279,7 @@ void LoopF1(IEnumerable<Person> persons)
 }
 ```
 
-The loop-chain can be continued with members of the previous loop-chain item. For example:
+The loop-chain can be continued with members (properties or method calls) of the previous loop-chain item. For example:
 ```
 template LoopT2(IEnumerable<Person> persons)
 	[loop (p:persons->n:Name)]
