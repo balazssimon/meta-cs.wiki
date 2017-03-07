@@ -277,7 +277,6 @@ void LoopF1(IEnumerable<Person> persons)
 		Console.WriteLine(p.Name);
 	}
 }
-end function
 ```
 
 The loop-chain can be continued with members of the previous loop-chain item. For example:
@@ -322,7 +321,6 @@ void LoopF3(IEnumerable<Person> persons)
 		}
 	}
 }
-end function
 ```
 
 The *typeof* loop-chain item is a special item and it is used for filtering objects of specific types:
@@ -380,8 +378,8 @@ The number of separators is always one less than the number of items, hence, the
 Sometimes we need to decide whether the loop has any items to visit at all. For this purpose we can use the special *hasloop* function. The parameter of this function is a loop header. The function returns true if the loop would yield at least one result. It returns false if there are no results, i.e. the body of the loop would never execute. For example:
 ```
 template LoopT7(IEnumerable<Person> persons)
-Persons whose name start with the letter 'A':
 	[if (hasloop(p:persons where p.Name.StartsWith("A")))]
+Persons whose name start with the letter 'A':
 		[loop (p:persons; separator sep = ", ")]
 [p.Name][sep]\
 		[end loop]
