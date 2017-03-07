@@ -6,5 +6,6 @@
   * [[Formatting|Meta-Generator-Formatting]]
   * [[Statements|Meta-Generator-Statements]]
   * [[Configuration|Meta-Generator-Configuration]]
+  * [[Extension methods|Meta-Generator-Extension-methods]]
   * [[Usage from C#|Meta-Generator-Usage]]
 * [[Meta-Compiler language|Meta-Compiler-language]]
