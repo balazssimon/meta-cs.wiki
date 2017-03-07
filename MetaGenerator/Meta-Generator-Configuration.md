@@ -77,7 +77,9 @@ This will print the following to the standard output:
 Alice, Bob
 ```
 
-Note that the C# code translated from the Meta Generator description contains comments with numbers. These numbers indicate the line and column number of the Meta Generator description from which the C# code was translated. This is necessary because the Meta Generator description is not compiled only transscribed to C#, and hence, any compilation errors will appear in the C# code. These comments allow to find the location of the original code in the Meta Generator description easier so that it can be corrected.
+Note that the C# code translated from the Meta Generator description contains comments with numbers. These numbers indicate the line and column number of the Meta Generator description from which the C# code was translated. This is necessary because the Meta Generator description is not compiled, but only transscribed to C#, and hence, compilation errors will appear in the C# code not in the generator code. These comments allows you to find the location of the original code in the Meta Generator description easier so that it can be corrected.
+
+When a generator is written for a DSL defined by the Meta-Model language, the root object type is usually *IEnumerable<ISymbol>*, i.e. the list of all the symbols in a model.
 
 ## using declarations
 
@@ -103,7 +105,7 @@ The imported generator does not know the *Instances* property of the importing g
 
 A generator usually needs some properties for configuration (e.g. whether to generate something or not, how to format the output, etc.). These properties can be defined in the *properties* declaration. The properties can also have default values. The *properties* declaration is hierarchical, so the various configuration options can be grouped. Imported generators do not know about the properties of the importing generator, hence, the imported generators have to be configured separately, if needed.
 
-An example for a generator with *properties* declaration:
+An example for a generator with a *properties* declaration:
 ```
 namespace MGenTutorial;
 generator HelloGenerator for IEnumerable<Person>;
@@ -141,7 +143,7 @@ class Program
 
 ## external functions
 
-A generator can define external functions. These functions are implemented in C#, which is a bit more convenient than the generator's function syntax, however, the generator can still call them. In addition, these external functions can be used as extension methods inside the generator code, so they make the use of these functions nicer. Of course, extension methods can be defined in C# as well, and they can be used inside the generator like any other .NET function, but external functions defined in the generator makes it possible to port the Meta Generator language to Java or other programming languages with no extension method support.
+A generator can define external functions. These functions are implemented in C#, which is a bit more convenient than the generator's function syntax, however, the generator can still call them. In addition, these external functions can be used as extension methods inside the generator code, so they make the use of these functions nicer. Of course, extension methods can be defined in normal C# code as well, and they can be used inside the generator like any other .NET function, but external functions defined in the generator makes it possible to port the Meta Generator language to Java or other programming languages which have no extension method support at all.
 
 An external function has no body, only a header:
 ```
@@ -149,7 +151,7 @@ extern function string ToCamelCase(string identifier)
 extern function string ToPascalCase(string identifier)
 ```
 
-If a generator defines any external functions, the translated C# code will contain an interface called I[GeneratorName]Extensions. This interface has to be implemented in a C# class called [GeneratorName]Extensions, and the generator will call this class when it sees a call to an external function.
+If a generator defines any external functions, the translated C# code will contain an interface called *I[GeneratorName]Extensions*. This interface has to be implemented in a C# class called *[GeneratorName]Extensions*, and the generator will call this class when it sees a call to an external function.
 
 For example, if the generator contains the two external functions, the following interface will appear in the translated C# code:
 ```csharp
