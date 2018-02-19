@@ -1,6 +1,6 @@
 This part describes how you can define operations in the Meta-Model language. Operations can be defined in classes in the meta-model. You can specify your own implementation for these operations. Even if you use multiple inheritance in the meta-model, the MetaDslx framework ensures that always the desired implementation is called.
 
-#Defining operations
+## Defining operations
 
 The meta-model example from the [[overview|Meta-Model-Overview]] was the following:
 
@@ -29,5 +29,5 @@ namespace Sample.Namespace
 ```
 
 
-#Implementing operations
+## Implementing operations
 

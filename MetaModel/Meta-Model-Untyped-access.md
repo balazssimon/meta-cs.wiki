@@ -1,6 +1,6 @@
 This is an overview about the untyped access of the objects of a meta-model.
 
-#The Meta-Model code
+## The Meta-Model code
 
 The meta-model example from the [[overview|Meta-Model-Overview]] was the following:
 
@@ -28,7 +28,7 @@ namespace Sample.Namespace
 }
 ```
 
-#The generated C# untyped implementation
+## The generated C# untyped implementation
 
 In addition to the C# typed API described in the [[overview|Meta-Model-Overview]], the following untyped API is also generated from the Meta-Model code:
 
@@ -71,7 +71,7 @@ The 'MyLanguageInstance' represents an instance of your meta-model. It can be us
 The 'MyLanguageDescriptor' contains the URI of the meta-model (used in XML-serialization), and also the property descriptors of all the properties of all the classes in the meta-model. These properties can be used to access and manipulate objects in an untyped manner.
 
 
-#The untyped factory
+## The untyped factory
 
 The generated 'MyLanguageFactory' is a descendant of the following class:
 ```csharp
@@ -92,7 +92,7 @@ MutableSymbol wife = factory.Create(typeof(Wife));
 ```
 
 
-# Untyped objects
+## Untyped objects
 
 All (mutable and immutable) objects implement the following interface:
 ```csharp
@@ -115,7 +115,7 @@ public interface IMetaSymbol
 ```
 
 
-#Untyped immutable objects
+## Untyped immutable objects
 
 All immutable objects implement the following interface:
 ```csharp
@@ -141,7 +141,7 @@ public interface ImmutableSymbol : IMetaSymbol
 }
 ```
 
-#Untyped mutable objects
+## Untyped mutable objects
 
 All mutable objects implement the following interface:
 ```csharp

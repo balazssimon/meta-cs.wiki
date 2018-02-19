@@ -1,6 +1,6 @@
 This part describes how you can define properties in the Meta-Model language. Two properties can be in an association, which means that if one of the properties is set, the other end of the association is also set automatically. Properties can have single values or they can be collections. Properties can override other properties with more specific types. Properties can be subsets of other properties, which means that if a value is added to a subset, the value is also added to the superset automatically.
 
-#Associations
+## Associations
 
 The meta-model example from the [[overview|Meta-Model-Overview]] was the following:
 
@@ -30,7 +30,7 @@ namespace Sample.Namespace
 
 Associations bind two properties together such that if one end of the association is set, the other end is automatically set by the MetaDslx framework.
 
-#Collection properties
+## Collection properties
 
 Properties can be collections:
 
@@ -95,7 +95,7 @@ association Student.Dogs with Dog.Friend;
 
 Property redefinition is usually used for constraining the type of the redefined property to a more specific type. The kind (single valued, list, set, multi_list, multi_set) of the redefined and redefining properties must be the same. Properties which redefine each other are stored in the same memory slot. This saves memory and also ensures consistency. When a value is assigned or added to a redefined or redefining property, all the type constraints are checked at once. Thus, if the value violates at least one constraint, an exception will be thrown immediately on assignment to avoid getting errors later.
 
-#Property subsetting
+## Property subsetting
 
 ```csharp
 class Person

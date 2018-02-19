@@ -1,6 +1,6 @@
 This is a high level overview of the features of the Meta-Model language.
 
-#The Meta-Model code
+## The Meta-Model code
 
 The meta-model of a DSL is described in a file with an '.mm' extension. A meta-model consists of namespaces, classes and associations:
 
@@ -36,7 +36,7 @@ Properties can have a single value, or they can be collections.
 
 Associations bind two properties together such that if one end of the association is set, the other end is automatically set by the MetaDslx framework.
 
-#The generated C# implementation
+## The generated C# implementation
 
 From the Meta-Model code above the following C# public API is generated for the meta-model:
 
@@ -101,7 +101,7 @@ namespace Sample.Namespace
 }
 ```
 
-#Building a model from C# code
+## Building a model from C# code
 
 Based on the generated C# API, you can build an instance of your DSL model like this:
 ```csharp
@@ -121,7 +121,7 @@ At first you have to create an MutableModel object and pass it to your own facto
 
 Behind the builders there is an immutable data structure which is updated everytime you modify something through the builders.
 
-#Conversion between mutable and immutable models
+## Conversion between mutable and immutable models
 
 You can convert the mutable model to immutable like this:
 ```csharp
@@ -144,7 +144,7 @@ MetaDslx.Core.MutableModel model3 = imodel.ToMutable(false);
 MetaDslx.Core.MutableModel model4 = imodel.ToMutable(true);
 ```
 
-#Conversion from mutable to immutable objects
+## Conversion from mutable to immutable objects
 
 You can convert from mutable objects to immutable objects like this:
 ```csharp
@@ -167,7 +167,7 @@ Wife iwife2 = wife.ToImmutable(imodel);
 
 The 'imodel' parameter passed to the ToImmutable() functions ensures that the returned immutable objects are taken from the 'imodel' immutable model, hence, the returned objects are always consistent.
 
-#Conversion from immutable to mutable objects
+## Conversion from immutable to mutable objects
 
 You can convert from immutable objects to mutable objects like this:
 ```csharp
@@ -193,7 +193,7 @@ WifeBuilder wife3 = iwife.ToMutable(model4);
 
 This means, that the objects returned by the ToMutable() functions of the objects come from the 'model5' mutable model.
 
-#Notes on mutable and immutable conversions
+## Notes on mutable and immutable conversions
 
 Both the mutable and immutable models use the same immutable data structure in the background. Hence, the builder operations can be costly, but they are lock-free and thread-safe. However, the conversion between mutable and immutable models is fast, it is O(1). Also, the conversion between mutable and immutable objects is O(1).
 

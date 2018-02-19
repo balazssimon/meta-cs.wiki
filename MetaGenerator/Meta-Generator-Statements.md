@@ -472,7 +472,7 @@ end template
 
 function void LoopF7(IEnumerable<Person> persons)
 	if (hasloop(p:persons where p.Name.StartsWith("A")))
-		Console.WriteLine("Persons whose name start with the letter 'A':");
+		Console.WriteLine("Persons whose names start with the letter 'A':");
 		loop (p:persons where p.Name.StartsWith("A"); separator sep = ", ")
 			Console.Write(p.Name);
 			Console.Write(sep);
