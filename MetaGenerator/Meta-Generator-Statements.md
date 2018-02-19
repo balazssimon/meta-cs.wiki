@@ -5,6 +5,8 @@ The Meta-Generator language supports the following control statements:
 * if
 * switch
 * typed switch
+* while
+* repeat
 * loop
 
 ## return statement
@@ -240,13 +242,95 @@ function string TypedSwitchF2(Person p)
 end function
 ```
 
+## for statement
+
+For statements are for iterating through values.
+
+A for statement has the following syntax:
+```
+for (init declaration; end condition; step expression)
+    // ...
+end for
+```
+
+The following examples show how the *for* control statement can be used in templates and functions:
+```
+template ForT1()
+	[for (int i = 0; i < 5; ++i)]
+[i]
+	[end for]
+end template
+
+function void ForF1()
+	for (int i = 0; i < 5; ++i)
+		Console.WriteLine(i);
+	end for
+end function
+```
+
+## while statement
+
+While statements are for iterating as long as a condition is true.
+
+A while statement has the following syntax:
+```
+while (condition)
+    // ...
+end while
+```
+
+The following examples show how the *while* control statement can be used in templates and functions:
+```
+template WhileT1()
+	[int n = 0]
+	[while (n < 5)]
+[n++]
+	[end while]
+end template
+
+function void WhileF1()
+	int n = 0;
+	while (n < 5)
+		Console.WriteLine(n++);
+	end while
+end function
+```
+
+## repeat statement
+
+Repeat statements are for iterating until a condition becomes true. Their bodies are executed at least once.
+
+A repeat statement has the following syntax:
+```
+repeat
+    // ...
+until (condition)
+```
+
+The following examples show how the *repeat* control statement can be used in templates and functions:
+```
+template RepeatT1()
+	[int n = 0]
+	[repeat]
+[n++]
+	[until (n < 5)]
+end template
+
+function void RepeatF1()
+	int n = 0;
+	repeat
+		Console.WriteLine(n++);
+	until (n < 5)
+end function
+```
+
 ## loop statement
 
 Loop statements provide a useful way of traversing object graphs. Loop statements are translated to cascaded for-each statements in C#.
 
 A loop statement has the following syntax:
 ```
-loop(start->next1->next2)
+loop (start->next1->next2)
     // ...
 end loop
 ```
